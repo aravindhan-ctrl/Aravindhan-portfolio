@@ -5481,8 +5481,6 @@
                     <span class="cinematic-title-layer cinematic-title-outline" aria-hidden="true">PORTFOLIO</span>
                     <span class="cinematic-title-layer cinematic-title-fill" id="introTitleFill">PORTFOLIO</span>
                 </div>
-                <div class="cinematic-tagline" id="introTagline">Aravindhan S. &nbsp;·&nbsp; Crafted With Precision
-                </div>
             </div>
 
             <!-- Scroll Stages 2 & 3: Large 3D Browser Window -->
@@ -7778,7 +7776,6 @@
             const introTypeLayer = document.getElementById('introTypeLayer');
             const introEyebrow = document.getElementById('introEyebrow');
             const introTitleFill = document.getElementById('introTitleFill');
-            const introTagline = document.getElementById('introTagline');
             const introBrowserWrap = document.getElementById('introBrowserWrap');
             const introBrowserTilt = document.getElementById('introBrowserTilt');
             const introBrowserGlare = document.getElementById('introBrowserGlare');
@@ -7875,7 +7872,7 @@
 
             // Initial 3D states: ONLY giant PORTFOLIO text visible before scrolling; browser card waits off-screen until scroll
             gsap.set(introParticlesCanvas, { opacity: 0 });
-            gsap.set([introEyebrow, introTagline], { xPercent: -50, y: 10, opacity: 0 });
+            gsap.set(introEyebrow, { xPercent: -50, y: 10, opacity: 0 });
             gsap.set(introTypeLayer, { scale: 0.9, opacity: 0.25, yPercent: 0, z: -20 });
             gsap.set(introBrowserWrap, {
                 opacity: 0,
@@ -7913,7 +7910,6 @@
                     ease: 'power4.inOut'
                 }, 0.12)
                 .to(introEyebrow, { opacity: 1, y: 0, duration: 0.65 }, 0.3)
-                .to(introTagline, { opacity: 1, y: 0, duration: 0.65 }, 0.55)
                 .from(introScrollHint, { opacity: 0, y: 16, duration: 0.6 }, 0.65)
                 .from(introSkipBtn, { opacity: 0, y: 12, duration: 0.5 }, 0.78);
 
@@ -8019,9 +8015,8 @@
                     duration: 6.6,
                     ease: 'power1.inOut'
                 }, 0.0)
-                // Counter-moving eyebrow (up) and tagline (down) for vertical parallax
+                // Counter-moving eyebrow (up) for vertical parallax
                 .to(introEyebrow, { y: -48, opacity: 0.2, duration: 4.8, ease: 'none' }, 0.0)
-                .to(introTagline, { y: 46, opacity: 0.15, duration: 4.8, ease: 'none' }, 0.0)
                 // Opposite-drifting ambient orbs & forward-creeping grid floor
                 .to(orbCyan, { xPercent: 24, yPercent: 18, opacity: 0.8, duration: 6.6, ease: 'none' }, 0.0)
                 .to(orbPurple, { xPercent: -24, yPercent: -18, opacity: 0.78, duration: 6.6, ease: 'none' }, 0.0)
